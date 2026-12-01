@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akira Gabrielle | Personal Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    background: #0D0B0E;
+    color: #E8E1E8;
+    line-height: 1.6;
+}
+
+/* Navbar with subtle glass effect */
+header {
+    background: rgba(23, 18, 24, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 20px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #70243D;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #F1EAF1;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.logo span {
+    color: #B52D50;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #D0C4D0;
+    text-decoration: none;
+    transition: .3s;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #D64B70;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: #F1EAF1;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* Page Switching */
+.page {
+    display: none;
+    min-height: 85vh;
+    animation: fadeIn .4s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HERO SECTION */
+.home {
+    min-height: 85vh;
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 70px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    background:
+        radial-gradient(circle at 80% 45%, rgba(112, 36, 61, 0.18), transparent 35%),
+        #0D0B0E;
+}
+
+.home-content {
+    flex: 1.2;
+    max-width: 620px;
+}
+
+.small-title {
+    color: #D64B70;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+}
+
+.home h1 {
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 800;
+    line-height: 1.12;
+    margin-bottom: 18px;
+}
+
+.home h1 span {
+    color: #C43A60;
+}
+
+.home h2 {
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 20px;
+    color: #DCD2DC;
+}
+
+.description {
+    color: #B6AAB6;
+    line-height: 1.75;
+    margin-bottom: 30px;
+}
+
+.description .motto {
+    display: block;
+    margin-top: 6px;
+    font-style: italic;
+    color: #D4C6D4;
+}
+
+/* CTA Buttons */
+.cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 26px;
+    background: #70243D;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all .3s ease;
+    border: 1px solid #B52D50;
+    cursor: pointer;
+    letter-spacing: 0.8px;
+    box-shadow: 0 4px 15px rgba(181, 45, 80, 0.25);
+}
+
+.btn:hover {
+    background: #B52D50;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(181, 45, 80, 0.4);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #F1EAF1;
+    border: 1px solid #49303D;
+    box-shadow: none;
+}
+
+.btn-secondary:hover {
+    background: rgba(181, 45, 80, 0.12);
+    border-color: #D64B70;
+    color: #FFFFFF;
+}
+
+/* Social Links under CTAs */
+.hero-socials {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: #8F828F;
+}
+
+.hero-socials a {
+    color: #B6AAB6;
+    text-decoration: none;
+    transition: color .25s ease;
+}
+
+.hero-socials a:hover {
+    color: #D64B70;
+}
+
+/* Framed Portrait */
+.home-image {
+    flex: 0.8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.gothic-circle {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    padding: 8px;
+    overflow: hidden;
+    background: radial-gradient(circle at top, #2E1926, #171218);
+    border: 2px solid #8C2B4B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 40px rgba(181, 45, 80, 0.28);
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    background: radial-gradient(circle, #38202C 0%, #1D1218 100%);
+}
+
+.home-image p {
+    margin-top: 20px;
+    color: #B6AAB6;
+    font-size: 14px;
+    font-style: italic;
+}
+
+/* SHARED PAGE CONTAINER */
+.page-container {
+    min-height: 85vh;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 8%;
+    text-align: center;
+    background:
+        radial-gradient(circle at top right, rgba(112, 36, 61, 0.12), transparent 35%),
+        #0D0B0E;
+}
+
+.page-title {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.page-description {
+    color: #B6AAB6;
+    margin-bottom: 45px;
+    line-height: 1.8;
+}
+
+/* ABOUT */
+.about-box {
+    max-width: 800px;
+    margin: auto;
+    padding: 40px;
+    background: #211821;
+    border: 1px solid #49303D;
+    border-radius: 12px;
+    line-height: 1.9;
+    text-align: left;
+}
+
+.about-box h2 {
+    color: #D64B70;
+    margin-bottom: 12px;
+}
+
+/* SKILLS */
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    background: #211821;
+    border: 1px solid #49303D;
+    border-radius: 12px;
+    padding: 35px 20px;
+    transition: .3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-6px);
+    border-color: #B52D50;
+    box-shadow: 0 8px 20px rgba(181, 45, 80, 0.18);
+}
+
+.skill-card h3 {
+    color: #D64B70;
+    margin-bottom: 12px;
+}
+
+/* PROJECTS */
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    text-align: left;
+}
+
+.project-card {
+    min-height: 290px;
+    position: relative;
+    background: #211821;
+    border: 1px solid #49303D;
+    border-radius: 12px;
+    padding: 32px;
+    transition: .3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: #B52D50;
+    box-shadow: 0 10px 25px rgba(181, 45, 80, 0.18);
+}
+
+.project-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.project-number {
+    color: #D64B70;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.project-card h3 {
+    margin-bottom: 12px;
+    color: #F1EAF1;
+    font-size: 20px;
+}
+
+.project-card p {
+    color: #B6AAB6;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.project-tech {
+    display: inline-block;
+    color: #E6A6BB;
+    border: 1px solid #70243D;
+    background: rgba(112, 36, 61, 0.2);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin-bottom: 18px;
+}
+
+.project-link {
+    display: inline-block;
+    color: #D64B70;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.project-link:hover {
+    color: #FFFFFF;
+    letter-spacing: 1.5px;
+}
+
+/* CONTACT */
+.contact-box {
+    max-width: 600px;
+    margin: auto;
+    padding: 40px;
+    background: #211821;
+    border: 1px solid #49303D;
+    border-radius: 12px;
+    line-height: 2.4;
+}
+
+.contact-box h2 {
+    color: #D64B70;
+    margin-bottom: 10px;
+}
+
+.contact-box a {
+    color: #D64B70;
+    text-decoration: none;
+}
+
+.contact-box a:hover {
+    text-decoration: underline;
+}
+
+/* BACK TO TOP & FOOTER */
+.back-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #70243D;
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 8px;
+    border: 1px solid #B52D50;
+    font-size: 20px;
+    cursor: pointer;
+    display: none;
+    transition: .3s;
+}
+
+.back-top:hover {
+    background: #B52D50;
+}
+
+.back-top.show {
+    display: block;
+}
+
+footer {
+    background: #171218;
+    color: #D0C4D0;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+    border-top: 1px solid #70243D;
+}
+
+/* RESPONSIVE */
+@media (max-width: 850px) {
+    .home {
+        flex-direction: column-reverse;
+        justify-content: center;
+        text-align: center;
+        gap: 35px;
+    }
+
+    .cta-group,
+    .hero-socials {
+        justify-content: center;
+    }
+
+    .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projects-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: #171218;
+        padding: 25px;
+        flex-direction: column;
+        text-align: center;
+        border-bottom: 1px solid #70243D;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .home h2 {
+        font-size: 18px;
+    }
+
+    .gothic-circle {
+        width: 230px;
+        height: 230px;
+    }
+
+    .skills-container,
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card {
+        min-height: auto;
+        padding: 25px;
+    }
+
+    .page-title {
+        font-size: 32px;
+    }
+
+    .about-box,
+    .contact-box {
+        padding: 25px;
+    }
+
+    .page-container {
+        padding: 60px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <h2 class="logo" onclick="showPage('home')">aekii<span>.</span></h2>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a class="active" onclick="showPage('home', this)">Home</a></li>
+            <li><a onclick="showPage('about', this)">About</a></li>
+            <li><a onclick="showPage('skills', this)">Skills</a></li>
+            <li><a onclick="showPage('projects', this)">Projects</a></li>
+            <li><a onclick="showPage('contact', this)">Contact</a></li>
+        </ul>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">☰</button>
+
+    </nav>
+</header>
+
+<main>
+
+<section class="page active" id="home">
+
+    <div class="home">
+
+        <div class="home-content">
+
+            <p class="small-title">WELCOME TO MY PORTFOLIO</p>
+
+            <h1>Hello, I'm <span>Akira Gabrielle!</span></h1>
+
+            <h2>Information Technology Student at Northern Bukidnon State College</h2>
+
+            <p class="description">
+                Driven by curiosity, guided by creativity,
+                and inspired by the courage to take risks.
+                <span class="motto">Fortes Fortuna Adiuvat.</span>
+            </p>
+
+            <div class="cta-group">
+                <button class="btn" onclick="showPage('projects')">
+                    Explore My Work
+                </button>
+                <button class="btn btn-secondary" onclick="showPage('contact')">
+                    Contact Me
+                </button>
+            </div>
+
+            <div class="hero-socials">
+                <a href="https://github.com/AkiraBalcos" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <span>•</span>
+                <a href="mailto:akiragabrielle18@gmail.com">akiragabrielle18@gmail.com</a>
+            </div>
+
+        </div>
+
+        <div class="home-image">
+
+            <div class="gothic-circle">
+                <img src="aki.jpg"
+                     alt="Akira's profile photo"
+                     class="profile-photo">
+            </div>
+
+            <p>Learning and creating one line of code at a time.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="page" id="about">
+
+    <div class="page-container">
+
+        <p class="small-title">GET TO KNOW ME</p>
+
+        <h1 class="page-title">About Me</h1>
+
+        <p class="page-description">
+            A little introduction about myself.
+        </p>
+
+        <div class="about-box">
+
+            <h2>Who Am I?</h2>
+
+            <p>
+                Hi! I'm Akira Gabrielle, an Information Technology student
+                at Northern Bukidnon State College, who enjoys exploring
+                technology and learning programming even though it can
+                be challenging.
+
+                I believe that every project is an opportunity
+                to learn, improve, and develop my skills.
+            </p>
+
+            <br>
+
+            <h2>My Goal</h2>
+
+            <p>
+                My goal is to continuously improve my knowledge
+                in programming and become more confident in
+                developing creative and useful technology solutions.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="page" id="skills">
+
+    <div class="page-container">
+
+        <p class="small-title">WHAT I'M LEARNING</p>
+
+        <h1 class="page-title">My Skills</h1>
+
+        <p class="page-description">
+            Technologies and programming languages
+            I am currently learning and practicing.
+        </p>
+
+        <div class="skills-container">
+
+            <div class="skill-card">
+                <h3>HTML</h3>
+                <p>Building website structures.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>CSS</h3>
+                <p>Designing and styling websites.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>JavaScript</h3>
+                <p>Creating interactive web pages.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Java</h3>
+                <p>Practicing programming fundamentals.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="page" id="projects">
+
+    <div class="page-container">
+
+        <p class="small-title">MY WORK AND PROJECTS</p>
+
+        <h1 class="page-title">My Projects</h1>
+
+        <p class="page-description">
+            A collection of my academic projects, programming activities,
+            and web development work.
+        </p>
+
+        <div class="projects-container">
+
+            <div class="project-card">
+                <div>
+                    <div class="project-icon">⌨</div>
+                    <span class="project-number">07 / JAVA</span>
+                    <h3>BalcosIT20A</h3>
+                    <p>
+                        A Java repository featuring programming
+                        exercises and academic coding work.
+                    </p>
+                </div>
+                <div>
+                    <span class="project-tech">Java</span><br>
+                    <a href="https://github.com/AkiraBalcos/BalcosIT20A"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="project-link">
+                        View on GitHub ↗
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <div class="project-icon">☕</div>
+                    <span class="project-number">04 / JAVA</span>
+                    <h3>BalcosIT21A</h3>
+                    <p>
+                        A Java programming repository containing
+                        academic coding activities and projects.
+                    </p>
+                </div>
+                <div>
+                    <span class="project-tech">Java</span><br>
+                    <a href="https://github.com/AkiraBalcos/BalcosIT21A"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="project-link">
+                        View on GitHub ↗
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <div class="project-icon">💻</div>
+                    <span class="project-number">05 / WEB DEVELOPMENT</span>
+                    <h3>IT24A</h3>
+                    <p>
+                        A repository containing HTML-based activities
+                        and projects from my web development work.
+                    </p>
+                </div>
+                <div>
+                    <span class="project-tech">HTML</span><br>
+                    <a href="https://github.com/AkiraBalcos/it24a"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="project-link">
+                        View on GitHub ↗
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <div class="project-icon">🎫</div>
+                    <span class="project-number">06 / JAVA</span>
+                    <h3>Customer Service Ticket System</h3>
+                    <p>
+                        A Java programming project focused on
+                        a customer service ticket system.
+                    </p>
+                </div>
+                <div>
+                    <span class="project-tech">Java</span><br>
+                    <a href="https://github.com/AkiraBalcos/Customer-Service-Ticket-System"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="project-link">
+                        View on GitHub ↗
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <div class="project-icon">🌐</div>
+                    <span class="project-number">08 / WEB DEVELOPMENT</span>
+                    <h3>PotatoKantoWeb</h3>
+                    <p>
+                        An HTML-based web development project
+                        created as part of my programming work.
+                    </p>
+                </div>
+                <div>
+                    <span class="project-tech">HTML</span><br>
+                    <a href="https://github.com/AkiraBalcos/PotatoKantoWeb"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="project-link">
+                        View on GitHub ↗
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="page" id="contact">
+
+    <div class="page-container">
+
+        <p class="small-title">LET'S CONNECT</p>
+
+        <h1 class="page-title">Contact Me</h1>
+
+        <p class="page-description">
+            Thank you for visiting my portfolio!
+            Feel free to reach out.
+        </p>
+
+        <div class="contact-box">
+
+            <h2>Get in Touch</h2>
+
+            <p>
+                Email:
+                <a href="mailto:akiragabrielle18@gmail.com">
+                    akiragabrielle18@gmail.com
+                </a>
+            </p>
+
+            <p>
+                GitHub:
+                <a href="https://github.com/AkiraBalcos"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    github.com/AkiraBalcos
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<button class="back-top" id="backTop"
+    onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Back to Top">
+    ↑
+</button>
+
+<footer>
+    <p>© 2026 Akira Gabrielle | My Personal Portfolio</p>
+    <p><i>Fortes Fortuna Adiuvat.</i></p>
+</footer>
+
+
+<script>
+const navLinks = document.getElementById("navLinks");
+
+function showPage(pageId, clickedLink) {
+    document.querySelectorAll(".page").forEach(function(page) {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    document.querySelectorAll(".nav-links a").forEach(function(link) {
+        link.classList.remove("active");
+    });
+
+    if (clickedLink) {
+        clickedLink.classList.add("active");
+    } else {
+        document.querySelectorAll(".nav-links a").forEach(function(link) {
+            if (link.getAttribute("onclick") &&
+                link.getAttribute("onclick").includes("'" + pageId + "'")) {
+                link.classList.add("active");
+            }
+        });
+    }
+
+    navLinks.classList.remove("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+const menuBtn = document.getElementById("menuBtn");
+
+menuBtn.addEventListener("click", function() {
+    navLinks.classList.toggle("active");
+});
+
+const backTop = document.getElementById("backTop");
+
+window.addEventListener("scroll", function() {
+    if (window.scrollY > 300) {
+        backTop.classList.add("show");
+    } else {
+        backTop.classList.remove("show");
+    }
+});
+</script>
+
+</body>
+</html>
